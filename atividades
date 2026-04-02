@@ -1,0 +1,159 @@
+1. Saudação Personalizada
+
+import { Text, View, TextInput, Button } from 'react-native';
+import { useState } from 'react';
+
+export default function App() {
+  const [nome, setNome] = useState('');
+  const [mensagem, setMensagem] = useState('');
+
+  return (
+    <View style={{ padding: 20 }}>
+      <TextInput
+        placeholder="Digite seu nome"
+        onChangeText={setNome}
+        value={nome}
+      />
+
+      <Button
+        title="Saudar"
+        onPress={() => setMensagem(`Olá, ${nome}`)}
+      />
+
+      <Text>{mensagem}</Text>
+    </View>
+  );
+}
+
+2. Validação de Entrada
+
+import { Text, View, TextInput, Button } from 'react-native';
+import { useState } from 'react';
+
+export default function App() {
+  const [texto, setTexto] = useState('');
+  const [mensagem, setMensagem] = useState('');
+
+  function validar() {
+    if (texto.trim() === '') {
+      setMensagem('Digite algo antes de continuar');
+    } else {
+      setMensagem(`Olá, ${texto}`);
+    }
+  }
+
+  return (
+    <View style={{ padding: 20 }}>
+      <TextInput
+        placeholder="Digite algo"
+        onChangeText={setTexto}
+        value={texto}
+      />
+
+      <Button title="Enviar" onPress={validar} />
+
+      <Text>{mensagem}</Text>
+    </View>
+  );
+}
+
+3. Contador de Caracteres
+
+import { Text, View, TextInput, Button } from 'react-native';
+import { useState } from 'react';
+
+export default function App() {
+  const [texto, setTexto] = useState('');
+  const [quantidade, setQuantidade] = useState(0);
+
+  function contar() {
+    setQuantidade(texto.length);
+  }
+
+  return (
+    <View style={{ padding: 20 }}>
+      <TextInput
+        placeholder="Digite um texto"
+        onChangeText={setTexto}
+        value={texto}
+      />
+
+      <Button title="Contar" onPress={contar} />
+
+      <Text>Caracteres: {quantidade}</Text>
+    </View>
+  );
+}
+4. Transformação de Text
+
+import { Text, View, TextInput, Button } from 'react-native';
+import { useState } from 'react';
+
+export default function App() {
+  const [texto, setTexto] = useState('');
+  const [resultado, setResultado] = useState('');
+
+  return (
+    <View style={{ padding: 20 }}>
+      <TextInput
+        placeholder="Digite um texto"
+        onChangeText={setTexto}
+        value={texto}
+      />
+
+      <Button
+        title="MAIÚSCULO"
+        onPress={() => setResultado(texto.toUpperCase())}
+      />
+
+      <Button
+        title="minúsculo"
+        onPress={() => setResultado(texto.toLowerCase())}
+      />
+
+      <Text>{resultado}</Text>
+    </View>
+  );
+}
+
+5. Simulador de Acesso
+
+import { Text, View, TextInput, Button } from 'react-native';
+import { useState } from 'react';
+
+export default function App() {
+  const [usuario, setUsuario] = useState('');
+  const [senha, setSenha] = useState('');
+  const [mensagem, setMensagem] = useState('');
+
+  function verificar() {
+    if (usuario === '' || senha === '') {
+      setMensagem('Preencha todos os campos');
+    } else if (usuario === '@admin#' && senha === '@!010203') {
+      setMensagem('Acesso permitido');
+    } else {
+      setMensagem('Acesso negado');
+    }
+  }
+
+  return (
+    <View style={{ padding: 20 }}>
+      <TextInput
+        placeholder="Usuário"
+        onChangeText={setUsuario}
+        value={usuario}
+      />
+
+      <TextInput
+        placeholder="Senha"
+        secureTextEntry
+        onChangeText={setSenha}
+        value={senha}
+      />
+
+      <Button title="Entrar" onPress={verificar} />
+
+      <Text>{mensagem}</Text>
+    </View>
+  );
+}
